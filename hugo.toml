@@ -1,0 +1,62 @@
+baseURL = 'https://librebraille.github.io/'
+locale = 'en-US'
+title = 'LibreBraille'
+theme = 'hextra'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term', 'rss']
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.highlight]
+noClasses = false
+
+[params]
+externalLinkDecoration = false
+description = 'LibreBraille is an open-source collective working on digital braille freedom: free software, documentation and research for braille hardware.'
+
+[params.navbar]
+displayTitle = true
+displayLogo = false
+width = 'normal'
+
+[params.theme]
+default = 'system'
+displayToggle = true
+
+[params.footer]
+enable = true
+displayCopyright = false
+displayPoweredBy = false
+width = 'normal'
+
+[params.page]
+width = 'normal'
+
+[params.search]
+enable = false
+
+[params.editURL]
+enable = false
+
+[[menus.main]]
+name = 'Install'
+url = 'https://github.com/LibreBraille/cellshock/blob/main/docs/install.md'
+weight = 10
+
+[[menus.main]]
+name = 'Openbread'
+url = 'https://openbread.bussiere.dev/'
+weight = 30
+
+[[menus.main]]
+name = 'Discord'
+url = 'https://discord.gg/GFyGvpxPa'
+weight = 40
+
+[[menus.main]]
+name = 'GitHub'
+weight = 50
+url = 'https://github.com/LibreBraille'
+[menus.main.params]
+icon = 'github'

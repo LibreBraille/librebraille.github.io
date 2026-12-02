@@ -1,0 +1,240 @@
+/* Atkinson Hyperlegible, from the Braille Institute. SIL OFL, see /fonts/OFL.txt. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("/fonts/atkinson-mono.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --primary-hue: 22deg;
+  --primary-saturation: 72%;
+  --primary-lightness: 38%;
+  --lb-ink: #1d1b18;
+  --lb-muted: #5c574f;
+  --lb-rule: #e4ded3;
+}
+
+html.dark {
+  --primary-lightness: 62%;
+  --lb-ink: #ece7de;
+  --lb-muted: #a8a196;
+  --lb-rule: #2f2c28;
+}
+
+body,
+.content,
+.hextra-footer {
+  font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+}
+
+code,
+kbd,
+pre,
+.content code {
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+}
+
+/* Landing pages */
+
+.lb-landing {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+.lb-hero {
+  margin-bottom: 3.5rem;
+}
+
+.lb-hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--lb-ink);
+  margin: 0 0 1.25rem;
+  text-wrap: balance;
+}
+
+.lb-kicker {
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--lb-muted);
+  margin: 0 0 0.75rem;
+}
+
+.lb-lede {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--lb-muted);
+  margin: 0 0 2rem;
+  max-width: 38rem;
+}
+
+.lb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.lb-button {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  background: var(--color-primary-600, hsl(var(--primary-hue) var(--primary-saturation) var(--primary-lightness)));
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+html.dark .lb-button {
+  background: hsl(var(--primary-hue) var(--primary-saturation) 62%);
+  color: #17140f;
+}
+
+.lb-button.secondary,
+html.dark .lb-button.secondary {
+  background: transparent;
+  color: var(--lb-ink);
+  border-color: var(--lb-rule);
+}
+
+.lb-button:hover,
+.lb-button:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.lb-button:focus-visible {
+  outline: 3px solid hsl(var(--primary-hue) var(--primary-saturation) 50%);
+  outline-offset: 2px;
+}
+
+.lb-note {
+  font-size: 0.9rem;
+  color: var(--lb-muted);
+  margin: 0;
+}
+
+.lb-body {
+  font-size: 1.075rem;
+}
+
+.lb-body h2 {
+  border-top: 1px solid var(--lb-rule);
+  border-bottom: 0;
+  padding-top: 2.25rem;
+  margin-top: 3rem;
+}
+
+.lb-body h3 {
+  margin-top: 2rem;
+}
+
+/* The braille display graphic. Pins rise cell by cell, then the cursor blinks. */
+
+.braille-display {
+  margin: 0 0 2.5rem;
+  max-width: 40rem;
+}
+
+.braille-display svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bd-body {
+  fill: #23211e;
+  stroke: #3a3732;
+}
+
+html.dark .bd-body {
+  fill: #191816;
+  stroke: #34312c;
+}
+
+.bd-key {
+  fill: #3b3833;
+}
+
+.bd-down {
+  fill: #11100e;
+}
+
+.bd-up {
+  fill: #efe9dd;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bd-up {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bd-rise 260ms cubic-bezier(0.3, 1.4, 0.6, 1) both;
+    animation-delay: calc(var(--i) * 55ms + 150ms);
+  }
+
+  .bd-cursor .bd-up {
+    animation:
+      bd-rise 260ms cubic-bezier(0.3, 1.4, 0.6, 1) both,
+      bd-blink 1.1s steps(1) infinite;
+    animation-delay: calc(var(--i) * 55ms + 150ms), calc(var(--i) * 55ms + 600ms);
+  }
+}
+
+@keyframes bd-rise {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bd-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Footer */
+
+.lb-footer {
+  padding: 2.5rem 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.lb-footer a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.content .lb-actions a.lb-button,
+.content a.lb-button {
+  color: #fff;
+  text-decoration: none;
+}
+
+html.dark .content a.lb-button {
+  color: #17140f;
+}
+
+.content a.lb-button.secondary,
+html.dark .content a.lb-button.secondary {
+  color: var(--lb-ink);
+}

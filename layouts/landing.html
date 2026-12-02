@@ -1,0 +1,27 @@
+{{ define "main" }}
+  {{- $hero := .Params.hero -}}
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+    <main id="content" class="lb-landing hx:w-full hx:min-w-0 hx:px-6 hx:md:px-12">
+      <header class="lb-hero">
+        {{ with $hero.braille }}
+          {{ partial "braille-display.html" (dict "text" . "cells" ($hero.cells | default 20)) }}
+        {{ end }}
+        {{ with $hero.kicker }}<p class="lb-kicker">{{ . }}</p>{{ end }}
+        <h1>{{ $hero.headline | default .Title }}</h1>
+        {{ with $hero.lede }}<p class="lb-lede">{{ . | markdownify }}</p>{{ end }}
+        {{ with $hero.buttons }}
+          <p class="lb-actions">
+            {{ range . }}
+              <a class="lb-button{{ with .style }} {{ . }}{{ end }}" href="{{ if hasPrefix .link "/" }}{{ .link | relURL }}{{ else }}{{ .link }}{{ end }}">{{ .text }}</a>
+            {{ end }}
+          </p>
+        {{ end }}
+        {{ with $hero.note }}<p class="lb-note">{{ . | markdownify }}</p>{{ end }}
+      </header>
+      <div class="content lb-body">
+        {{ .Content }}
+      </div>
+    </main>
+  </div>
+{{ end }}
