@@ -41,7 +41,7 @@ enable = false
 
 [[menus.main]]
 name = 'Install'
-url = 'https://github.com/LibreBraille/cellshock/blob/main/docs/install.md'
+url = 'https://github.com/LibreBraille/leaven/blob/main/docs/install.md'
 weight = 10
 
 [[menus.main]]

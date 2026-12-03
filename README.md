@@ -18,11 +18,8 @@ hugo --minify   # writes the site to public/
 
 | Path | Contents |
 | --- | --- |
-| `content/_index.md` | Home page. |
-| `content/cellshock/_index.md` | Cellshock. |
-| `content/sdk/_index.md` | Bread SDK. |
-| `content/docs/` | Documentation: the index of every guide, plus the install guide, FAQ and firmware research. |
-| `layouts/landing.html` | Page layout with the hero, driven by each page's `hero` front matter. |
+| `content/_index.md` | Home page, and the whole site: one front door with a section per project, linking out to each repository. |
+| `layouts/landing.html` | Page layout with the hero, driven by the page's `hero` front matter. |
 | `layouts/_partials/braille-display.html` | The braille display graphic: a word in 8-dot braille on a 20-cell display. |
 | `layouts/_shortcodes/` | `actions` and `button` for link buttons. |
 | `assets/css/custom.css` | Colors, fonts and the graphic's animation. |
