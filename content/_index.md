@@ -18,7 +18,7 @@ HumanWare named the embedded Linux on these displays Bread; [leaven](https://en.
 you fold into the dough to make it rise, a little life working from the inside
 until what was dense and closed turns light and open.
 
-Leaven is considered beta and comes with no warranty. Installing it on an NLS eReader may void your loan terms, and we are not responsible for any damage to your device, including bricking. Leaven is as non-destructive as possible, and almost all situations can be reversed via recovery. Nevertheless, it is advisable that you back anything important up before installing it.
+Leaven is considered beta and comes with no warranty. Installing it on a loaned device (such as a device from your state's talking book library, vocational rehabilitation agency, independent living center, etc.) may void your loan terms, and we are not responsible for any damage to your device, including bricking. Please do not seek technical support from HumanWare, APH, or the company/agency that provided you with your display. Leaven is as non-destructive as possible, and almost all situations can be reversed via recovery. Nevertheless, it is advisable that you back anything important up before installing it, and always remove it before returning your device. (A clean factory reset will also safely remove Leaven.)
 
 [Install guide](https://github.com/LibreBraille/leaven/blob/main/docs/install.md) ·
 [FAQ](https://github.com/LibreBraille/leaven/blob/main/docs/faq.md) ·
